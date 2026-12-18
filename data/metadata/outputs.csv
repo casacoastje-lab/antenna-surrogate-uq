@@ -1,0 +1,15 @@
+target_id,unit,role,method,source_column,source_target,window_low_GHz,window_high_GHz,threshold_dB,bound_freq_GHz,scale,status,definition,note
+f_res_low,GHz,primary,min_s11_freq,,,2.0,3.2,,,,provisional,Frequency of minimum S11 inside the lower resonance search window,Search window provisional pending Anwar confirmation
+S11_min_low,dB,primary,min_s11_value,,,2.0,3.2,,,,provisional,Minimum S11 inside the lower resonance search window,
+S11_worst_2g,dB,primary,max_s11_in_band,,,2.400,2.4835,,,,provisional,Worst (highest) S11 across the 2.4 GHz WLAN band,Exact maximum of piecewise-linear S11 over 2.400-2.4835 GHz; no threshold applied
+f_res_high,GHz,primary,min_s11_freq,,,5.4,6.2,,,,provisional,Frequency of minimum S11 inside the upper resonance search window,Search window provisional pending Anwar confirmation
+S11_min_high,dB,primary,min_s11_value,,,5.4,6.2,,,,provisional,Minimum S11 inside the upper resonance search window,
+S11_worst_5g,dB,primary,max_s11_in_band,,,5.725,5.875,,,,provisional,Worst (highest) S11 across the 5.8 GHz WLAN band,Exact maximum of piecewise-linear S11 over 5.725-5.875 GHz; no threshold applied
+f_5g_edge_lo,GHz,primary,threshold_crossing_lower,,f_res_high,5.4,6.2,-10.0,,,provisional,Lower -10 dB edge of the contiguous upper passband containing f_res_high,Linear interpolation of the threshold crossing; provisional definition
+f_5g_edge_hi,GHz,primary,threshold_crossing_upper,,f_res_high,5.4,6.2,-10.0,,,provisional,Upper -10 dB edge of the contiguous upper passband containing f_res_high,Linear interpolation of the threshold crossing; provisional definition
+margin_5g_lo_MHz,MHz,primary,margin_below_bound,,f_5g_edge_lo,,,,5.725,1000.0,provisional,(5.725 GHz - f_5g_edge_lo) * 1000,Positive means the lower -10 dB edge lies below the 5.725 GHz WLAN lower edge
+margin_5g_hi_MHz,MHz,primary,margin_above_bound,,f_5g_edge_hi,,,,5.875,1000.0,provisional,(f_5g_edge_hi - 5.875 GHz) * 1000,Positive means the upper -10 dB edge lies above the 5.875 GHz WLAN upper edge
+gain_low,dBi,secondary,interp_at_freq,realized_gain_dBi,,,,,2.4,,provisional,Realized gain at 2.4 GHz from linear interpolation over the exported sweep,Evaluation frequency provisional pending confirmation
+gain_high,dBi,secondary,interp_at_freq,realized_gain_dBi,,,,,5.8,,provisional,Realized gain at 5.8 GHz from linear interpolation over the exported sweep,Evaluation frequency provisional pending confirmation
+eff_low,%,secondary,interp_at_freq,radiation_efficiency_pct,,,,,2.4,,provisional,Radiation efficiency at 2.4 GHz from linear interpolation over the exported sweep,Evaluation frequency provisional pending confirmation
+eff_high,%,secondary,interp_at_freq,radiation_efficiency_pct,,,,,5.8,,provisional,Radiation efficiency at 5.8 GHz from linear interpolation over the exported sweep,Evaluation frequency provisional pending confirmation

@@ -1,0 +1,10 @@
+param_id,symbol,column,name,group,unit,baseline,low,high,tolerance,active,status,note
+P01,Ds,Ds_mm,Star-loop radiator span,geometry,mm,18.0,17.9,18.1,0.10,yes,provisional,Baseline from Anwar 2026 dual-band paper; range from provisional handover table
+P02,Hs,Hs_mm,Star-loop radiator height,geometry,mm,14.0,13.9,14.1,0.10,yes,provisional,Baseline from Anwar 2026 dual-band paper; range provisional
+P03,wr,wr_mm,Radiator trace width,geometry,mm,0.5,0.45,0.55,0.05,yes,provisional,Baseline from Anwar 2026 dual-band paper; range provisional
+P04,Wf,Wf_mm,Feed line width,geometry,mm,3.0,2.95,3.05,0.05,yes,provisional,Baseline from Anwar 2026 dual-band paper; range provisional
+P05,Wt,Wt_mm,Trunk width,geometry,mm,4.0,3.95,4.05,0.05,yes,provisional,Baseline from Anwar 2026 dual-band paper; range provisional
+P06,a,a_mm,Meshed-ground aperture,mesh,mm,1.5,1.45,1.55,0.05,yes,provisional,Mesh aperture; pitch p=2.0 mm fixed and spacing s=p-a derived (Anwar suggestion)
+P07,h_sub,h_sub_mm,Glass substrate thickness,geometry,mm,1.6,1.5,1.7,0.10,yes,provisional,Baseline from Anwar 2026 dual-band paper; range provisional
+P08,eps_r,eps_r,Relative permittivity,material,-,5.5,5.4,5.6,0.10,yes,provisional,Soda-lime glass baseline from paper; range provisional
+P09,tan_delta,tan_delta,Loss tangent,material,-,0.01,0.008,0.012,0.002,yes,provisional,Soda-lime glass baseline from paper; range provisional

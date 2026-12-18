@@ -1,0 +1,11 @@
+metric_id,unit,paper_value,provisional_abs_tolerance,status,source,computation,note
+s11_at_2g4_dB,dB,-15.74,1.0,provisional,Anwar 2026 dual-band paper (simulated results),interp:S11_dB@2.4,Reported S11 at 2.4 GHz; tolerance provisional pending Anwar agreement
+s11_at_5g8_dB,dB,-36.44,3.0,provisional,Anwar 2026 dual-band paper (simulated results),interp:S11_dB@5.8,Reported S11 at 5.8 GHz; deep-null value so wider provisional tolerance
+band_low_edge_lo_GHz,GHz,2.24,0.03,provisional,Anwar 2026 dual-band paper (simulated results),edge_down:S11_dB@2.0:3.2:-10@f_res_low,Lower -10 dB edge of lower band; window and threshold encoded here for baseline QA only
+band_low_edge_hi_GHz,GHz,2.96,0.03,provisional,Anwar 2026 dual-band paper (simulated results),edge_up:S11_dB@2.0:3.2:-10@f_res_low,Upper -10 dB edge of lower band
+band_high_edge_lo_GHz,GHz,5.69,0.03,provisional,Anwar 2026 dual-band paper (simulated results),target:f_5g_edge_lo,Lower -10 dB edge of upper band
+band_high_edge_hi_GHz,GHz,5.93,0.03,provisional,Anwar 2026 dual-band paper (simulated results),target:f_5g_edge_hi,Upper -10 dB edge of upper band
+eff_2g4_pct,%,94.2,2.0,provisional,Anwar 2026 dual-band paper (simulated results),target:eff_low,Radiation efficiency at 2.4 GHz
+eff_5g8_pct,%,75.8,2.0,provisional,Anwar 2026 dual-band paper (simulated results),target:eff_high,Radiation efficiency at 5.8 GHz
+gain_2g4_dBi,dBi,2.00,0.3,provisional,Anwar 2026 dual-band paper (simulated results),target:gain_low,Realized gain at 2.4 GHz
+gain_5g8_dBi,dBi,3.39,0.3,provisional,Anwar 2026 dual-band paper (simulated results),target:gain_high,Realized gain at 5.8 GHz

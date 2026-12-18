@@ -1,0 +1,7 @@
+# Core pipeline (scripts 01-07 and the test suite): Python 3.12 standard library only.
+# The packages below are planned for the post-Gate-1 modelling phase and are not imported yet.
+numpy>=1.26
+pandas>=2.2
+scipy>=1.13
+scikit-learn>=1.5
+matplotlib>=3.9
