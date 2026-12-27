@@ -3,13 +3,13 @@ mesh_pitch_mm,p,Mesh cell pitch,2.0,mm,agreed,WWAA_gain3 CP58 script,Fixed in al
 mesh_nx,Nx,Mesh cells along x,17,cells,paper,WWAA_gain3 CP58 script,Mesh cells along x
 mesh_ny,Ny,Mesh cells along y,14,cells,paper,WWAA_gain3 CP58 script,Mesh cells along y
 feed_length_mm,Lf,Feed line length,15.0,mm,paper,WWAA_gain3 CP58 script,Fixed during initial OAT
-trunk_length_mm,Lt,Trunk length,15.5,mm,paper,WWAA_gain3 CP58 script,Updated from 16.5mm to 15.5mm per CP58_gain_last.py
-substrate_length_mm,Lsub,Glass substrate length,45.0,mm,paper,WWAA_gain3 CP58 script,Updated from 50.0mm to 45.0mm per CP58 script Ls=45mm
-substrate_width_mm,Wsub,Glass substrate width,34.0,mm,paper,WWAA_gain3 CP58 script,Updated from 50.0mm to 34.0mm per CP58 script Ws=34mm
-copper_thickness_mm,tcu,Copper thickness,0.035,mm,paper,WWAA_gain3 CP58 script,T_METAL=0.035mm per CP58_gain_last.py
+trunk_length_mm,Lt,Trunk length,15.0,mm,paper,WWAA_gain3 CP58 script,Fixed during initial OAT
+substrate_length_mm,Lsub,Glass substrate length,56.25,mm,confirmed,WWAA_gain3 CP58 script,Updated from 45.0mm to 56.25mm per Anwar confirmed ranges
+substrate_width_mm,Wsub,Glass substrate width,34.0,mm,confirmed,WWAA_gain3 CP58 script,Confirmed Ws=34mm per Anwar confirmed ranges
+copper_thickness_mm,tcu,Copper thickness,0.001,mm,confirmed,WWAA_gain3 CP58 script,Updated from 0.035mm to 0.001mm per Anwar confirmed ranges
 copper_sigma_S_per_m,sigma,Copper conductivity,58000000.0,S/m,paper,WWAA_gain3 CP58 script,Standard copper conductivity
 port_width_mm,Wport,Wave-port width,2.4,mm,paper,WWAA_gain3 CP58 script,Port width Wf=2.4mm per CP58 script
 port_height_mm,Hport,Wave-port height,1.6,mm,paper,WWAA_gain3 CP58 script,Port height H=1.6mm per CP58 script
-air_domain_x_mm,Lx,Air domain x size,40.0,mm,provisional,WWAA_gain3 CP58 script,Air box with 40mm padding; Gate 1 convergence check decides original vs larger domain
-air_domain_y_mm,Ly,Air domain y size,40.0,mm,provisional,WWAA_gain3 CP58 script,Air box with 40mm padding; Gate 1 convergence check decides original vs larger domain
-air_domain_z_mm,Lz,Air domain z size,40.0,mm,provisional,WWAA_gain3 CP58 script,Air box with 40mm padding; Gate 1 convergence check decides original vs larger domain
+air_domain_x_mm,Lx,Air domain x size,144.0,mm,confirmed,airbox information.txt,Air box XSize = Ws+2*pad = 144mm per Anwar
+air_domain_y_mm,Ly,Air domain y size,136.25,mm,confirmed,airbox information.txt,Air box YSize = Ls+2*pad = 136.25mm per Anwar
+air_domain_z_mm,Lz,Air domain z size,82.25,mm,confirmed,airbox information.txt,Air box ZSize = H+2*pad+SPT_te+SPT_ts = 82.25mm per Anwar

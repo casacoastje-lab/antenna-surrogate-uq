@@ -1,10 +1,10 @@
 param_id,symbol,column,name,group,unit,baseline,low,high,tolerance,active,status,note
-P01,Wf,Wf_mm,Feed line width,geometry,mm,2.4,2.35,2.45,0.05,yes,provisional,WWAA_gain3 baseline from CP58 script; range provisional
-P02,Wt,Wt_mm,Trunk width,geometry,mm,3.0,2.95,3.05,0.05,yes,provisional,WWAA_gain3 baseline from CP58 script; range provisional
-P03,a,a_mm,Meshed-ground aperture,mesh,mm,1.90,1.85,1.95,0.05,yes,provisional,Mesh aperture ~1.97 x 1.80 mm from WWAA_gain3; pitch p=2.0 mm fixed and spacing s=p-a derived; range provisional
-P04,h_sub,h_sub_mm,Glass substrate thickness,geometry,mm,1.6,1.5,1.7,0.10,yes,provisional,WWAA_gain3 baseline H=1.6mm; range provisional
-P05,eps_r,eps_r,Relative permittivity,material,-,6.0,5.8,6.2,0.10,yes,provisional,WWAA_gain3 baseline glass_sodalime er=6; range provisional
-P06,tan_delta,tan_delta,Loss tangent,material,-,0.01,0.008,0.012,0.002,yes,provisional,WWAA_gain3 baseline tan_delta=0.01; range provisional
-P07,Ls,Ls_mm,Substrate/radiator length,geometry,mm,45.0,44.5,45.5,0.5,yes,provisional,WWAA_gain3 baseline Ls=45mm; replaces star-loop span Ds; range provisional
-P08,Ws,Ws_mm,Substrate/ground width,geometry,mm,34.0,33.5,34.5,0.5,yes,provisional,WWAA_gain3 baseline Ws=34mm; replaces star-loop height Hs; range provisional
-P09,t_metal,t_metal_mm,Copper thickness,geometry,mm,0.035,0.030,0.040,0.005,yes,provisional,WWAA_gain3 baseline T_METAL=0.035mm; replaces trace width wr; range provisional
+P01,Wf,Wf_mm,Feed line width,geometry,mm,2.4,2.35,2.45,0.05,yes,confirmed,WWAA_gain3 baseline Wf=2.4mm from CP58 script; confirmed by Anwar
+P02,Wt,Wt_mm,Trunk width,geometry,mm,3.0,2.95,3.05,0.05,yes,confirmed,WWAA_gain3 baseline Wt=3mm from CP58 script; confirmed by Anwar
+P03,a,a_mm,Meshed-ground aperture,mesh,mm,1.90,1.85,1.95,0.05,yes,confirmed,Mesh aperture ~1.97 x 1.80 mm from WWAA_gain3; pitch p=2.0 mm fixed and spacing s=p-a derived; confirmed by Anwar
+P04,h_sub,h_sub_mm,Glass substrate thickness,geometry,mm,1.6,1.5,1.7,0.10,yes,confirmed,WWAA_gain3 baseline H=1.6mm; confirmed by Anwar
+P05,eps_r,eps_r,Relative permittivity,material,-,6.0,5.8,6.2,0.10,yes,confirmed,WWAA_gain3 baseline glass_sodalime er=6; confirmed by Anwar
+P06,tan_delta,tan_delta,Loss tangent,material,-,0.01,0.008,0.012,0.002,yes,confirmed,WWAA_gain3 baseline tan_delta=0.01; confirmed by Anwar
+P07,Ls,Ls_mm,Substrate/radiator length,geometry,mm,56.25,55.75,56.75,0.50,yes,confirmed,WWAA_gain3 baseline Ls=56.25mm; confirmed by Anwar (replaces previous 45mm)
+P08,Ws,Ws_mm,Substrate/ground width,geometry,mm,34.0,33.5,34.5,0.50,yes,confirmed,WWAA_gain3 baseline Ws=34mm; confirmed by Anwar
+P09,t_metal,t_metal_mm,Copper thickness,geometry,mm,0.001,0.0008,0.0012,0.0002,yes,confirmed,WWAA_gain3 baseline T_METAL=0.001mm; confirmed by Anwar (replaces previous 0.035mm)

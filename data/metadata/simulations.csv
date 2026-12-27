@@ -1,2 +1,2 @@
 design_id,stage,simulator,simulator_version,solver,mesh_cells,air_domain_mm,runtime_min,convergence_ok,run_date,operator,raw_file,notes
-BASE-000-NOMINAL,oat,HFSS,22.1,"Driven solution first-order basis",,"air box with 40mm padding radiation boundary",,unknown,,Anwar,BASE-000-NOMINAL.csv,"Solver settings from Solver_Settings.txt; actual passes, final delta S, and tetrahedra count to be filled from HFSS solution data"
+BASE-000-NOMINAL,oat,HFSS,22.1,Driven solution first-order basis,,air box 144x136.25x82.25 mm radiation boundary,,unknown,,Anwar,BASE-000-NOMINAL.csv,Solver settings from Solver_Settings.txt; see airbox information.txt for domain dims

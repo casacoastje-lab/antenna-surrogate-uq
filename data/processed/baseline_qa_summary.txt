@@ -8,12 +8,12 @@ Simulation manifest (data/metadata/simulations.csv):
   simulator_version: 22.1
   solver: Driven solution first-order basis
   mesh_cells: (blank)
-  air_domain_mm: air box with 40mm padding radiation boundary
+  air_domain_mm: air box 144x136.25x82.25 mm radiation boundary
   runtime_min: (blank)
   convergence_ok: unknown
   run_date: (blank)
   operator: Anwar
-  notes: Solver settings from Solver_Settings.txt; actual passes, final delta S, and tetrahedra count to be filled from HFSS solution data
+  notes: Solver settings from Solver_Settings.txt; see airbox information.txt for domain dims
 
 Extracted targets and QA flags:
   f_res_low: 2.4 GHz flag=search_window_partially_outside_export
