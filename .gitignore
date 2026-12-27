@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local scratch
+*.tmp
+*.log
+~$*
+
+# Simulation project binaries (keep heavy EM projects outside Git; exports belong in data/raw/)
+*.aedt
+*.aedtz
+*.aedtresults/
+*.cst
+*.sat
+*.sab
+*.step
+*.stp
+*.igs
+*.iges
+*.stl
+*.nas
+*.mnf
+*.opf
+*.dll

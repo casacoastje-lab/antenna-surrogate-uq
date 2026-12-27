@@ -1,0 +1,15 @@
+const_id,symbol,name,value,unit,status,source,note
+mesh_pitch_mm,p,Mesh cell pitch,2.0,mm,agreed,Anwar email + Anwar 2026 paper,Fixed in all runs; mesh spacing s = p - a with 17 x 14 cells
+mesh_nx,Nx,Mesh cells along x,17,cells,paper,Anwar 2026 dual-band paper,34 mm / 2 mm = 17 cells
+mesh_ny,Ny,Mesh cells along y,14,cells,paper,Anwar 2026 dual-band paper,28 mm / 2 mm = 14 cells
+feed_length_mm,Lf,Feed line length,15.0,mm,paper,Anwar 2026 dual-band paper,Fixed during initial OAT
+trunk_length_mm,Lt,Trunk length,15.0,mm,paper,Anwar 2026 dual-band paper,Fixed during initial OAT
+substrate_length_mm,Lsub,Glass substrate length,50.0,mm,paper,Anwar 2026 dual-band paper,Fixed
+substrate_width_mm,Wsub,Glass substrate width,50.0,mm,paper,Anwar 2026 dual-band paper,Fixed
+copper_thickness_mm,tcu,Copper thickness,0.035,mm,paper,Anwar 2026 dual-band paper,Fixed
+copper_sigma_S_per_m,sigma,Copper conductivity,58000000.0,S/m,paper,Anwar 2026 dual-band paper,Fixed
+port_width_mm,Wport,Wave-port width,4.0,mm,paper,Anwar 2026 dual-band paper,Port 4 x 1.6 mm per paper; confirm against HFSS/CST model
+port_height_mm,Hport,Wave-port height,1.6,mm,paper,Anwar 2026 dual-band paper,Port 4 x 1.6 mm per paper; confirm against HFSS/CST model
+air_domain_x_mm,Lx,Air domain x size,90.0,mm,provisional,Anwar 2026 dual-band paper,Original paper domain; Gate 1 convergence check decides original vs larger domain
+air_domain_y_mm,Ly,Air domain y size,90.0,mm,provisional,Anwar 2026 dual-band paper,Original paper domain; Gate 1 convergence check decides original vs larger domain
+air_domain_z_mm,Lz,Air domain z size,45.0,mm,provisional,Anwar 2026 dual-band paper,Original paper domain; Gate 1 convergence check decides original vs larger domain
