@@ -1,0 +1,16 @@
+Solver: HFSS driven solution, first-order basis
+Adaptive frequency: 5.8 GHz
+Maximum delta S: 0.02
+Adaptive passes: minimum 3, maximum 16, 2 converged
+Mesh refinement: 30 % per pass, lambda refinement on
+Frequency sweeps:
+  2.35-2.50 GHz, discrete, 50 MHz step
+  5.60-6.00 GHz, discrete, 100 MHz step
+  2-7 GHz, interpolating, 10 MHz step (S11)
+Air domain: air box with 40 mm padding, radiation boundary
+Port: lumped port, 50 ohm
+
+To fill in from HFSS (Solution Data):
+Actual number of passes:
+Final delta S:
+Number of tetrahedra:

@@ -1,0 +1,11 @@
+metric_id,unit,computed_value,paper_value,delta,provisional_abs_tolerance,status,computation,flags,note
+s11_at_2g4_dB,dB,-19.6096,-15.74,-3.8696,1,REVIEW,interp:S11_dB@2.4,,Reported S11 at 2.4 GHz; tolerance provisional pending Anwar agreement
+s11_at_5g8_dB,dB,-27.4738,-36.44,8.9662,3,REVIEW,interp:S11_dB@5.8,,Reported S11 at 5.8 GHz; deep-null value so wider provisional tolerance
+band_low_edge_lo_GHz,GHz,,2.24,,0.03,NO_DATA,edge_down:S11_dB@2.0:3.2:-10@f_res_low,lower_crossing_not_found_in_search_window,Lower -10 dB edge of lower band; window and threshold encoded here for baseline QA only
+band_low_edge_hi_GHz,GHz,,2.96,,0.03,NO_DATA,edge_up:S11_dB@2.0:3.2:-10@f_res_low,upper_crossing_not_found_in_search_window,Upper -10 dB edge of lower band
+band_high_edge_lo_GHz,GHz,5.607584542,5.69,-0.08241545819,0.03,REVIEW,target:f_5g_edge_lo,,Lower -10 dB edge of upper band
+band_high_edge_hi_GHz,GHz,,5.93,,0.03,NO_DATA,target:f_5g_edge_hi,upper_crossing_not_found_in_search_window,Upper -10 dB edge of upper band
+eff_2g4_pct,%,92.341,94.2,-1.859,2,OK (provisional tolerance),target:eff_low,,Radiation efficiency at 2.4 GHz
+eff_5g8_pct,%,87.107,75.8,11.307,2,REVIEW,target:eff_high,,Radiation efficiency at 5.8 GHz
+gain_2g4_dBi,dBi,2.3195,2,0.3195,0.3,REVIEW,target:gain_low,,Realized gain at 2.4 GHz
+gain_5g8_dBi,dBi,3.5957,3.39,0.2057,0.3,OK (provisional tolerance),target:gain_high,,Realized gain at 5.8 GHz

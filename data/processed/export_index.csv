@@ -1,0 +1,2 @@
+design_id,raw_file,n_rows,freq_min_GHz,freq_max_GHz,min_step_GHz,max_step_GHz,monotonic_increasing,flags,clean_file
+BASE-000-NOMINAL,BASE-000-NOMINAL.csv,9,2.35,6,0.05,3.1,yes,,clean/BASE-000-NOMINAL.csv
