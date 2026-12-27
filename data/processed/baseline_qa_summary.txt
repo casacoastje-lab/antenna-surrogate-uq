@@ -1,6 +1,6 @@
 Baseline QA report
 Design ID: BASE-000-NOMINAL
-Clean response: C:\Users\Administrator\Desktop\Antenna_Surrogate_UQ_ReferenceHASSANSIDE\data\processed\clean\BASE-000-NOMINAL.csv (9 points, 2.35-6 GHz)
+Clean response: C:\Users\Administrator\Desktop\Antenna_Surrogate_UQ_ReferenceHASSANSIDE\data\processed\clean\BASE-000-NOMINAL.csv (501 points, 2-7 GHz)
 Export parser flags: none
 
 Simulation manifest (data/metadata/simulations.csv):
@@ -16,34 +16,34 @@ Simulation manifest (data/metadata/simulations.csv):
   notes: Solver settings from Solver_Settings.txt; see airbox information.txt for domain dims
 
 Extracted targets and QA flags:
-  f_res_low: 2.4 GHz flag=search_window_partially_outside_export
-  S11_min_low: -19.6096 dB flag=search_window_partially_outside_export
-  S11_worst_2g: -16.020668 dB
-  f_res_high: 5.8 GHz flag=search_window_partially_outside_export
-  S11_min_high: -27.4738 dB flag=search_window_partially_outside_export
-  S11_worst_5g: -18.875575 dB
-  f_5g_edge_lo: 5.607584542 GHz
+  f_res_low: 2.39 GHz
+  S11_min_low: -19.61668344 dB
+  S11_worst_2g: -16.03089621 dB
+  f_res_high: 5.84 GHz
+  S11_min_high: -34.07692691 dB
+  S11_worst_5g: -18.15015534 dB
+  f_5g_edge_lo: 5.609097383 GHz
   f_5g_edge_hi: MISSING GHz flag=upper_crossing_not_found_in_search_window
-  margin_5g_lo_MHz: 117.4154582 MHz
+  margin_5g_lo_MHz: 115.9026167 MHz
   margin_5g_hi_MHz: MISSING MHz flag=source_target_unavailable
-  gain_low: 2.3195 dBi
-  gain_high: 3.5957 dBi
-  eff_low: 92.341 %
-  eff_high: 87.107 %
+  gain_low: 2.319464616 dBi
+  gain_high: 3.595748819 dBi
+  eff_low: 92.3409918 %
+  eff_high: 87.10650505 %
 
 Comparison with Anwar 2026 dual-band paper (simulated results):
-  s11_at_2g4_dB: computed=-19.6096 paper=-15.74 delta=-3.8696 tol=+/-1 [REVIEW]
-  s11_at_5g8_dB: computed=-27.4738 paper=-36.44 delta=8.9662 tol=+/-3 [REVIEW]
-  band_low_edge_lo_GHz: computed=MISSING paper=2.24 delta=n/a tol=+/-0.03 [NO_DATA] flags=lower_crossing_not_found_in_search_window
-  band_low_edge_hi_GHz: computed=MISSING paper=2.96 delta=n/a tol=+/-0.03 [NO_DATA] flags=upper_crossing_not_found_in_search_window
-  band_high_edge_lo_GHz: computed=5.607584542 paper=5.69 delta=-0.08241545819 tol=+/-0.03 [REVIEW]
+  s11_at_2g4_dB: computed=-19.59235986 paper=-15.74 delta=-3.85235986 tol=+/-1 [REVIEW]
+  s11_at_5g8_dB: computed=-27.47384671 paper=-36.44 delta=8.96615329 tol=+/-3 [REVIEW]
+  band_low_edge_lo_GHz: computed=2.244379361 paper=2.24 delta=0.004379361094 tol=+/-0.03 [OK (provisional tolerance)]
+  band_low_edge_hi_GHz: computed=2.603024241 paper=2.96 delta=-0.3569757591 tol=+/-0.03 [REVIEW]
+  band_high_edge_lo_GHz: computed=5.609097383 paper=5.69 delta=-0.0809026167 tol=+/-0.03 [REVIEW]
   band_high_edge_hi_GHz: computed=MISSING paper=5.93 delta=n/a tol=+/-0.03 [NO_DATA] flags=upper_crossing_not_found_in_search_window
-  eff_2g4_pct: computed=92.341 paper=94.2 delta=-1.859 tol=+/-2 [OK (provisional tolerance)]
-  eff_5g8_pct: computed=87.107 paper=75.8 delta=11.307 tol=+/-2 [REVIEW]
-  gain_2g4_dBi: computed=2.3195 paper=2 delta=0.3195 tol=+/-0.3 [REVIEW]
-  gain_5g8_dBi: computed=3.5957 paper=3.39 delta=0.2057 tol=+/-0.3 [OK (provisional tolerance)]
+  eff_2g4_pct: computed=92.3409918 paper=94.2 delta=-1.8590082 tol=+/-2 [OK (provisional tolerance)]
+  eff_5g8_pct: computed=87.10650505 paper=75.8 delta=11.30650505 tol=+/-2 [REVIEW]
+  gain_2g4_dBi: computed=2.319464616 paper=2 delta=0.319464616 tol=+/-0.3 [REVIEW]
+  gain_5g8_dBi: computed=3.595748819 paper=3.39 delta=0.205748819 tol=+/-0.3 [OK (provisional tolerance)]
 
-Summary: 2 OK (provisional), 5 REVIEW, 3 NO_DATA, 0 other
+Summary: 3 OK (provisional), 6 REVIEW, 1 NO_DATA, 0 other
 NOTE: these tolerances are provisional screening values only. Final baseline acceptance thresholds and the air-domain/mesh convergence decision must be agreed with Anwar before Gate 1 sign-off.
 
 Warnings:
