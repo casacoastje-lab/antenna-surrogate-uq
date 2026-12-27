@@ -1,56 +1,98 @@
 # Gate 1 status and joint action list
 
-**Date:** 23 December 2026
+**Date:** 27 December 2026
 **Reference workspace (Hassan + supervisor):** `C:\Users\Administrator\Desktop\Antenna_Surrogate_UQ_ReferenceHASSANSIDE`
-**Anwar's workspace:** `C:\Users\Administrator\Desktop\Antenna_Surrogate_UQ_Project`
-**Source of truth:** `git@github.com:casacoastje-lab/antenna-surrogate-uq.git` (`main`, commit `457a9c8`)
+**Anwar's HFSS project:** `C:\Users\Administrator\Desktop\WWAA\tota.aedt` (WWAA_gain3 dual-band)
+**Source of truth:** `git@github.com:casacoastje-lab/antenna-surrogate-uq.git` (`main`, commit `0e5a210`)
 
-## 1. Software pipeline verification (23 Dec 2026)
+## 1. Software pipeline verification (27 Dec 2026)
 
 Verified in the reference workspace with Python 3.10.11:
 
 - `python -m unittest discover -s tests -v` → **41/41 tests pass** (0.80 s).
-- `python scripts/01_validate_parameters.py` → **PASSED: 0 errors, 0 warnings** (9 active inputs, 14 fixed constants, 14 targets, 10 baseline metrics, 0 simulation rows).
-- `python scripts/02_generate_oat.py` reproduces `design/oat_requests.csv` (19 provisional runs).
+- `python scripts/01_validate_parameters.py` → **PASSED: 0 errors, 0 warnings** (9 active inputs, 14 fixed constants, 14 targets, 10 baseline metrics, 1 simulation row).
+- `python scripts/02_generate_oat.py` → reproduces `design/oat_requests.csv` (19 provisional runs).
+- `python scripts/03_parse_exports.py` → cleaned `BASE-000-NOMINAL.csv` (9 points, 2.35–6 GHz).
+- `python scripts/04_qa_baseline.py --design-id BASE-000-NOMINAL` → baseline QA report generated.
+- `python scripts/05_extract_targets.py` → 14 targets extracted for BASE-000-NOMINAL.
 
-No EM simulation data exists in either workspace yet; no ML/UQ analysis has started (intentionally gated on Gate 1).
+No OAT simulations run yet (only baseline). No ML/UQ analysis started (intentionally gated on Gate 1).
 
-## 2. Workspace alignment — Anwar's folder vs. reference clone
+## 2. HFSS installation
 
-Anwar's folder now contains the full scaffold copied manually, but differs from the actual repository:
+HFSS 22.1 is installed at `D:\Program Files\AnsysEM\v221\Win64` (executable: `ansysedt.exe`). Cannot run HFSS from this agent — Anwar must open `tota.aedt` in HFSS to export CSVs and confirm settings.
 
-| Item | Status |
-| --- | --- |
-| `scripts/` (15 files) | present, identical |
-| `handover/ANWAR_HANDOVER_CHECKLIST.md`, `README.md`, `arreadme.md`, `requirements.txt`, `design/oat_requests.csv`, `data/metadata/*.csv` | present, content identical except CRLF line endings in `data/metadata/fixed_parameters.csv` |
-| `tests/` (6 files) | **missing** — `python -m unittest discover -s tests` fails with `ImportError: Start directory is not importable: 'tests'` |
-| `.gitattributes`, `.gitignore`, `data/raw/.gitkeep`, `data/processed/.gitkeep`, `figures/.gitkeep` | **missing** |
-| `data/fixed_parameters.csv` (duplicate at `data/` root) | **extra leftover** — remove |
-| `{data,design,scripts,handover,figures}` empty directory | **extra leftover** — remove |
+## 3. Baseline export received (BASE-000-NOMINAL.csv)
 
-**Recommended fix:** use the reference clone as the working copy (or copy `tests/` plus the `.git*` and `.gitkeep` files into Anwar's folder), and delete the two leftovers. Do not edit `data/fixed_parameters.csv` at the `data/` root.
+**File:** `data/raw/BASE-000-NOMINAL.csv` — 9 frequency points:
+- Lower band: 2.35, 2.40, 2.45, 2.50 GHz (S11: -18.27, -19.61, -17.91, -15.09 dB)
+- Upper band: 5.60, 5.70, 5.80, 5.90, 6.00 GHz (S11: -9.51, -16.01, -27.47, -26.72, -20.16 dB)
 
-## 3. Gate 1 — what Anwar must deliver (owner: Anwar)
+**Solver_Settings.txt** received:
+- HFSS driven solution, first-order basis
+- Adaptive frequency: 5.8 GHz, max delta S: 0.02
+- Adaptive passes: min 3, max 16, 2 converged
+- Mesh refinement: 30% per pass, lambda refinement on
+- Sweeps: 2.35–2.50 GHz (50 MHz step), 5.60–6.00 GHz (100 MHz step), 2–7 GHz interpolating (10 MHz step)
+- Air domain: air box with 40mm padding, radiation boundary
+- Port: lumped port, 50 ohm
 
-1. HFSS/CST baseline project or CAD with full star-loop coordinates, simulator name/version/edition, solver and mesh settings, convergence criteria and evidence.
-2. Air-domain convergence comparison: original `90 × 90 × 45 mm` vs. larger box; record final choice in `data/metadata/fixed_parameters.csv` (`air_domain_x_mm`, `air_domain_y_mm`, `air_domain_z_mm`).
-3. Nominal baseline export at `data/raw/BASE-000-NOMINAL.csv` with columns `freq_GHz,S11_dB,realized_gain_dBi,radiation_efficiency_pct` (optional `S11_real,S11_imag`), one consistent sweep covering at least `[2.0, 3.2]` and `[5.4, 6.2]` GHz.
-4. Row for `BASE-000-NOMINAL` in `data/metadata/simulations.csv` (simulator, version, solver, mesh cells, air domain, runtime, `convergence_ok = yes`, run date, operator, raw file, notes).
-5. Runtime measurement for nominal + two representative extreme designs (sets final dataset size in the 150–250 range).
-6. Confirmed realistic tolerance ranges for the 9 candidate inputs in `data/metadata/parameters.csv` (currently all `provisional`), confirmation of fixed lengths `Lf = 15 mm`, `Lt = 15 mm` and mesh `17 × 14`, `p = 2.0 mm`, `s = p − a`, and confirmation of target definitions/windows in `data/metadata/outputs.csv`.
-7. Written one-line confirmation of author order and contribution split, plus GitHub username/email for collaborator access.
+**Still missing from HFSS solution data:** actual passes, final delta S, number of tetrahedra, mesh cells, runtime.
 
-## 4. Gate 1 — Hassan's actions once exports arrive
+## 4. Baseline QA results (vs Anwar 2026 dual-band paper)
+
+| Metric | Computed | Paper | Tolerance | Status |
+|--------|----------|-------|-----------|--------|
+| S11 at 2.4 GHz (dB) | -19.61 | -15.74 | ±1.0 | REVIEW (delta -3.87) |
+| S11 at 5.8 GHz (dB) | -27.47 | -36.44 | ±3.0 | REVIEW (delta +8.97) |
+| Band low edge lo (GHz) | MISSING | 2.24 | ±0.03 | NO_DATA |
+| Band low edge hi (GHz) | MISSING | 2.96 | ±0.03 | NO_DATA |
+| Band high edge lo (GHz) | 5.608 | 5.69 | ±0.03 | REVIEW (delta -0.082) |
+| Band high edge hi (GHz) | MISSING | 5.93 | ±0.03 | NO_DATA |
+| Efficiency 2.4 GHz (%) | 92.34 | 94.2 | ±2.0 | OK (provisional) |
+| Efficiency 5.8 GHz (%) | 87.11 | 75.8 | ±2.0 | REVIEW (delta +11.31) |
+| Gain 2.4 GHz (dBi) | 2.32 | 2.00 | ±0.3 | REVIEW (delta +0.32) |
+| Gain 5.8 GHz (dBi) | 3.60 | 3.39 | ±0.3 | OK (provisional) |
+
+**Summary:** 2 OK (provisional), 5 REVIEW, 3 NO_DATA.
+
+**Issues:**
+- Sweep only covers 2.35–2.50 and 5.60–6.00 GHz; search windows [2.0, 3.2] and [5.4, 6.2] not fully covered → missing band-edge crossings
+- `convergence_ok` is `unknown` for BASE-000-NOMINAL; Gate 1 requires explicit convergence check
+
+## 5. Gate 1 — what Anwar must deliver (owner: Anwar)
+
+1. Confirm which HFSS project is the baseline: `tota.aedt` in `C:\Users\Administrator\Desktop\WWAA\` (WWAA_gain3 dual-band).
+2. Re-export `BASE-000-NOMINAL.csv` with the full 2–7 GHz interpolating sweep (10 MHz step) so search windows [2.0, 3.2] and [5.4, 6.2] GHz are fully covered.
+3. Fill `Solver_Settings.txt` missing values from HFSS solution data: actual passes, final delta S, tetrahedra count, mesh cells, runtime.
+4. Air-domain convergence comparison (current: 40mm padding air box vs alternatives); record final choice in `data/metadata/fixed_parameters.csv`.
+5. Row for `BASE-000-NOMINAL` in `data/metadata/simulations.csv` (already present but needs `convergence_ok = yes`, mesh cells, runtime, run date).
+6. Runtime measurement for nominal + two representative extreme designs (sets final dataset size in 150–250 range).
+7. Confirmed tolerance ranges for the 9 inputs in `data/metadata/parameters.csv` (currently all `provisional`):
+   - `Wf` (feed width): 2.4mm, low 2.35, high 2.45
+   - `Wt` (trunk width): 3.0mm, low 2.95, high 3.05
+   - `a` (mesh aperture): 1.90mm, low 1.85, high 1.95 (p=2.0mm fixed, s=p-a)
+   - `h_sub` (substrate thickness): 1.6mm, low 1.5, high 1.7
+   - `eps_r` (permittivity): 6.0, low 5.8, high 6.2
+   - `tan_delta` (loss tangent): 0.01, low 0.008, high 0.012
+   - `Ls` (substrate/radiator length): 45.0mm, low 44.5, high 45.5 (replaces star-loop span Ds)
+   - `Ws` (substrate/ground width): 34.0mm, low 33.5, high 34.5 (replaces star-loop height Hs)
+   - `t_metal` (copper thickness): 0.035mm, low 0.030, high 0.040 (replaces trace width wr)
+8. Confirm target definitions/windows in `data/metadata/outputs.csv` (currently [2.0, 3.2] and [5.4, 6.2] GHz search windows, 2.4/5.8 GHz WLAN bands).
+9. GitHub username/email for collaborator access (Write).
+10. Written one-line confirmation of author order and contribution split.
+
+## 6. Gate 1 — Hassan's actions once exports arrive
 
 1. `python scripts/01_validate_parameters.py` (after updating `parameters.csv` to `status=confirmed`).
 2. `python scripts/02_generate_oat.py` → regenerate `design/oat_requests.csv` and send to Anwar.
-3. After baseline export: `python scripts/03_parse_exports.py` → `python scripts/04_qa_baseline.py --design-id BASE-000-NOMINAL` → `python scripts/05_extract_targets.py`.
-4. Joint review of `data/processed/baseline_qa.csv` against paper values (`S11(2.4) = −15.74 dB`, `S11(5.8) = −36.44 dB`, bands `2.24–2.96` and `5.69–5.93 GHz`, efficiency `94.2 / 75.8 %`, gain `2.00 / 3.39 dBi`) and agreement on final acceptance thresholds.
+3. After full baseline export: `python scripts/03_parse_exports.py` → `python scripts/04_qa_baseline.py --design-id BASE-000-NOMINAL` → `python scripts/05_extract_targets.py`.
+4. Joint review of baseline QA vs paper values; agree final acceptance thresholds.
 5. After 19 OAT exports + manifest: `03` → `05` → `python scripts/06_analyze_oat.py`; jointly select 6–8 factors and final dataset size.
 6. Only after Gate 1 sign-off: `python scripts/07_generate_lhs.py --factors ... --n <150-250> --seed 42`, then build ML surrogate, calibrated/conformal uncertainty, reliability audit, and selective-simulation evaluation.
 
-## 5. Scope guardrails (agreed)
+## 7. Scope guardrails (agreed)
 
 - Simulation-only: no fabricated prototypes, no VNA measurements, no sim-to-measurement calibration claims.
 - Contribution: reliability/calibration audit + selective-simulation rule; no new antenna, no new ML architecture claimed.
-- Do not commit HFSS/CST binaries or unpublished IEEE PDFs to the repository.
+- Do not commit HFSS/CST binaries (.aedt, .aedtresults) or unpublished IEEE PDFs to the repository; CSV exports belong in `data/raw/`.
