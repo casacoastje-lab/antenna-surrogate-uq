@@ -2,7 +2,7 @@
 **Workspace:** `C:\Users\Administrator\Desktop\Antenna_Surrogate_UQ_ReferenceHASSANSIDE`
 **Do NOT work outside this folder.**
 **GitHub repo:** `casacoastje-lab/antenna-surrogate-uq` (branch `main`)
-**Date:** 28 December 2026
+**Date:** 29 December 2026
 
 ---
 
@@ -15,48 +15,124 @@
 
 ---
 
-## CURRENT STATUS
+## CURRENT STATUS (29 Dec 2026 — end of day)
 
-**Gate 1 status:** IN PROGRESS (blocked waiting on Anour's HFSS convergence data)
-**Pipeline steps completed:** 01–05 all pass ✅
-**Baseline QA results:** 3 OK, 6 REVIEW, 1 NO_DATA
-- OK: band_low_edge_lo (2.244 vs 2.24), eff_2g4 (92.34 vs 94.2), gain_5g8 (3.60 vs 3.39)
-- REVIEW: S11 both bands, band edges, eff_5g8, gain_2g4
-- NO_DATA: band_high_edge_hi (S11 stays below -10 dB past 6.2 GHz)
+**Gate 1 status:** MOSTLY COMPLETE ✅ (only Anour's GitHub username still missing)
+**Pipeline steps 01–05:** ALL PASS ✅
+**Baseline:** Complete with S11 + Gain + Efficiency (501 points, 2–7 GHz)
+
+### Gate 1 items:
+| Item | Status |
+|------|--------|
+| Convergence data (passes, ΔS, tetrahedra) | ✅ DONE — extracted from .profile files |
+| mesh_cells = 51352 | ✅ DONE |
+| runtime_min = 2.5 | ✅ DONE |
+| convergence_ok = yes | ✅ DONE (ΔS: 0.013 → 0.006) |
+| BASE-000-NOMINAL.csv (S11+Gain+Eff) | ✅ DONE — 501 points |
+| Anour's GitHub username/email | ❌ STILL MISSING |
+
+### Baseline QA: 3 OK, 6 REVIEW, 1 NO_DATA
 
 ---
 
-## PIPELINE COMMANDS (RUN IN ORDER)
+## TOMORROW'S TASK: Run 18 OAT Simulations
 
-Run all from: `C:\Users\Administrator\Desktop\Antenna_Surrogate_UQ_ReferenceHASSANSIDE`
+### Step 1: Run HFSS scripts ONE AT A TIME
+
+In HFSS: **Tools > Run Script** → select from `hfss_scripts_final\`
+
+Order:
+1. `run_OAT-001-Wf-LOW.py`
+2. `run_OAT-001-Wf-HIGH.py`
+3. `run_OAT-002-Wt-LOW.py`
+4. `run_OAT-002-Wt-HIGH.py`
+5. `run_OAT-003-a-LOW.py`
+6. `run_OAT-003-a-HIGH.py`
+7. `run_OAT-004-h_sub-LOW.py`
+8. `run_OAT-004-h_sub-HIGH.py`
+9. `run_OAT-005-eps_r-LOW.py`
+10. `run_OAT-005-eps_r-HIGH.py`
+11. `run_OAT-006-tan_delta-LOW.py`
+12. `run_OAT-006-tan_delta-HIGH.py`
+13. `run_OAT-007-Ls-LOW.py`
+14. `run_OAT-007-Ls-HIGH.py`
+15. `run_OAT-008-Ws-LOW.py`
+16. `run_OAT-008-Ws-HIGH.py`
+17. `run_OAT-009-t_metal-LOW.py`
+18. `run_OAT-009-t_metal-HIGH.py`
+
+**Wait for each to finish** (look for "=== DONE ===" in Messages panel) before running next.
+
+Each script:
+- Sets 11 parameters via ChangedProps
+- Runs `oDesign.Analyze("Setup_S28")`
+- Exports S11 + Gain24 + Gain58 + Eff24 + Eff58 to `data/raw/`
+- Saves project as new `.aedt` to `hfss_projects/`
+
+### Step 2: After ALL 18 done, run pipeline (one command at a time in cmd)
+
+```cmd
+cd /d C:\Users\Administrator\Desktop\Antenna_Surrogate_UQ_ReferenceHASSANSIDE
+python merge_oat_exports.py
+python scripts\03_parse_exports.py
+python scripts\05_extract_targets.py
+python scripts\06_analyze_oat.py
+```
+
+### Step 3: Commit and push
+```cmd
+git add -A
+echo OAT results: 18 designs merged and analyzed > commit_msg.txt
+git commit -F commit_msg.txt
+del commit_msg.txt
+git push origin main
+```
+
+---
+
+## KEY DISCOVERIES (29 Dec 2026)
+
+### HFSS Far Fields export — SOLVED!
+- HFSS Python API **cannot create** Far Field Sphere setups (GUI-only)
+- **Solution:** Export from existing reports using `oReport.ExportToFile()`
+- The project already has reports: `final_PeakGain_2p4/5p8`, `final_RadEff_2p4/5p8`, `S11`
+- After each simulation, these reports auto-update with new data
+- Export script pattern: `oReport.ExportToFile("report_name", filepath)`
+
+### Convergence data extraction
+- `.profile` files in `.aedtresults\Tuned.results\` contain ALL convergence data
+- Parse `Max Mag. Delta S = X at adaptive pass N` for ΔS values
+- Parse `N tetrahedra` for mesh counts
+- Parse `Elapsed time : HH:MM:SS` for runtime
+- Script: `extract_from_hfss.py`
+
+### Working export pattern (in HFSS scripts)
+```python
+oReport = oDesign.GetModule("ReportSetup")
+oReport.ExportToFile("S11", out_dir + "/DESIGN_ID_S11.csv")
+oReport.ExportToFile("final_PeakGain_2p4", out_dir + "/DESIGN_ID_Gain24.csv")
+oReport.ExportToFile("final_PeakGain_5p8", out_dir + "/DESIGN_ID_Gain58.csv")
+oReport.ExportToFile("final_RadEff_2p4", out_dir + "/DESIGN_ID_Eff24.csv")
+oReport.ExportToFile("final_RadEff_5p8", out_dir + "/DESIGN_ID_Eff58.csv")
+```
+
+---
+
+## PIPELINE COMMANDS
 
 ```
-Step 01: python scripts\01_validate_parameters.py        # Validate metadata CSVs ✅ PASSED
-Step 02: python scripts\02_generate_oat.py               # Generate 19-run OAT table ✅ DONE
-Step 03: python scripts\03_parse_exports.py              # Parse raw CSVs from data/raw/ ✅ PASSED
-Step 04: python scripts\04_qa_baseline.py --design-id BASE-000-NOMINAL   # Baseline QA vs paper ✅ PASSED
-Step 05: python scripts\05_extract_targets.py            # Extract 14 targets per design ✅ PASSED
-Step 06: python scripts\06_analyze_oat.py                # OAT factor ranking (after 19 OAT runs)
-Step 07: python scripts\07_generate_lhs.py --factors Wf Wt a h_sub eps_r tan_delta Ls Ws t_metal --n 200 --seed 42   # LHS dataset (Gate 1 only)
+Step 01: python scripts\01_validate_parameters.py        # ✅ PASSED
+Step 02: python scripts\02_generate_oat.py               # ✅ 19 OAT runs
+Step 03: python scripts\03_parse_exports.py              # ✅ PASSED
+Step 04: python scripts\04_qa_baseline.py --design-id BASE-000-NOMINAL  # ✅ PASSED
+Step 05: python scripts\05_extract_targets.py            # ✅ PASSED
+Step 06: python scripts\06_analyze_oat.py                # After OAT runs
+Step 07: python scripts\07_generate_lhs.py --factors ... # After OAT screening
 ```
 
 ---
 
-## GATE 1 — WHAT'S NEEDED FROM ANOUR (BLOCKER)
-
-| Item | Status | What to send |
-|------|--------|--------------|
-| Convergence data (actual passes, final delta S, tetrahedra count, mesh cells) | ❌ Missing | From HFSS solution data |
-| `runtime.csv` | ❌ Missing | Runtime for nominal + 2 extreme designs |
-| `convergence_ok = yes` in `simulations.csv` | ❌ Missing | Only if ΔS ≤ 0.02 for 2 consecutive passes |
-| Anour's GitHub username/email | ❌ Missing | For collaborator Write access |
-| Full `BASE-000-NOMINAL.csv` with gain/efficiency at all frequencies | ✅ Done (501 points, 2–7 GHz) | Already in `data/raw/` |
-
-**Once Anour sends these:** Update `data/metadata/simulations.csv`, set `convergence_ok = yes`, then proceed to OAT (19 simulations).
-
----
-
-## 9 CONFIRMED INPUT PARAMETERS (parameters.csv — all `confirmed`)
+## 9 CONFIRMED INPUT PARAMETERS
 
 | Symbol | Parameter | Baseline | Low | High | Unit |
 |--------|-----------|----------|-----|------|------|
@@ -70,65 +146,29 @@ Step 07: python scripts\07_generate_lhs.py --factors Wf Wt a h_sub eps_r tan_del
 | Ws | Substrate/ground width | 34.0 | 33.5 | 34.5 | mm |
 | t_metal | Copper thickness | 0.001 | 0.0008 | 0.0012 | mm |
 
-**Mesh constraint:** pitch `p = 2.0 mm` fixed, spacing `s = p − a`, mesh cells `17 × 14`
-
-**Air domain (confirmed):** 144 × 136.25 × 82.25 mm (from `airbox information.txt`)
+**Mesh constraint:** pitch `p = 2.0 mm` fixed, spacing `s = p − a`
+**Air domain:** 144 × 136.25 × 82.25 mm
 
 ---
 
-## 14 OUTPUT TARGETS (outputs.csv — all `provisional`)
+## 14 OUTPUT TARGETS
 
 Primary (10): f_res_low, S11_min_low, S11_worst_2g, f_res_high, S11_min_high, S11_worst_5g, f_5g_edge_lo, f_5g_edge_hi, margin_5g_lo_MHz, margin_5g_hi_MHz
 Secondary (4): gain_low, gain_high, eff_low, eff_high
 
-**Search windows:** [2.0, 3.2] GHz and [5.4, 6.2] GHz
-**WLAN bands:** 2.400–2.4835 GHz and 5.725–5.875 GHz
-**Threshold:** −10 dB
-
 ---
 
-## NEXT ACTIONS (IN ORDER)
+## IMPORTANT FILES
 
-1. **Wait for Anour** to send: convergence data, runtime.csv, GitHub username
-2. **Update** `data/metadata/simulations.csv` with convergence_ok = yes, mesh_cells, runtime_min, run_date
-3. **Send** `design/oat_requests.csv` (19 runs) to Anour for HFSS simulation
-4. **After Anour sends 19 OAT CSVs:** put in `data/raw/`, run `03` → `05` → `06`
-5. **Select 6–8 factors** from OAT screening summary
-6. **Run `07`** to generate LHS dataset (150–250 runs)
-7. **Anour simulates LHS designs**, sends CSVs
-8. **Train surrogate models** (Ridge, Random Forest, XGBoost, Gaussian Process + conformal calibration)
-9. **Reliability audit + selective-simulation rule** + paper writing
-
----
-
-## SCOPE GUARDRAILS
-
-- Simulation-only: no fabricated prototypes, no VNA measurements, no sim-to-measurement claims
-- Contribution: reliability/calibration audit + selective-simulation rule; no new antenna, no new ML architecture
-- Do NOT commit HFSS/CST binaries (.aedt, .aedtresults) or unpublished IEEE PDFs to GitHub
-- Only CSV exports belong in `data/raw/`
-
----
-
-## IMPORTANT FILES IN THIS WORKSPACE
-
+- `PROJECT_MEMORY.md` — this file
 - `data/metadata/parameters.csv` — 9 confirmed input factors
-- `data/metadata/fixed_parameters.csv` — 14 fixed constants + air domain
-- `data/metadata/simulations.csv` — simulation manifest (1 row: BASE-000-NOMINAL, needs completion)
-- `data/metadata/outputs.csv` — 14 target definitions
-- `data/metadata/baseline_reference_paper.csv` — paper reference values
-- `data/raw/BASE-000-NOMINAL.csv` — baseline export (501 points, 2–7 GHz)
-- `design/oat_requests.csv` — 19-run OAT table
-- `data/processed/clean/BASE-000-NOMINAL.csv` — cleaned baseline
-- `data/processed/baseline_qa.csv` — baseline QA report
-- `data/processed/targets.csv` — 14 extracted targets
-- `handover/GATE1_STATUS_AND_ACTIONS.md` — full Gate 1 checklist
-- `handover/PAPER_OUTLINE_AND_METHOD_PLAN.md` — paper outline draft
-- `Solver_Settings.txt` — HFSS solver settings from Anour
-- `Nine confirmed ranges.txt` — Anour's confirmed parameter baselines
-- `airbox information.txt` — air box dimensions from Anour
-- `build_baseline_from_existing.py` — script that built baseline CSV from existing data
-- `merge_all_designs.py` — script to merge S11+Gain+Eff into single CSVs
+- `data/metadata/simulations.csv` — simulation manifest (convergence data filled in)
+- `data/raw/BASE-000-NOMINAL.csv` — baseline (501 pts, S11+Gain+Eff)
+- `data/raw/components/` — component CSVs (S11, Gain24/58, Eff24/58)
+- `hfss_scripts_final/` — 19 HFSS scripts (run via Tools > Run Script)
+- `merge_oat_exports.py` — merges component CSVs into single design CSV
+- `extract_from_hfss.py` — extracts convergence data from .profile files
+- `export_baseline_components.py` — exports baseline components from HFSS
 
 ---
 
@@ -136,27 +176,22 @@ Secondary (4): gain_low, gain_high, eff_low, eff_high
 
 **Repo:** https://github.com/casacoastje-lab/antenna-surrogate-uq
 **Branch:** main
-**Last commit:** ebcf268 — "Complete baseline pipeline: 501-point sweep, 14 targets extracted, QA report generated"
-**Remote URL:** https://github.com/casacoastje-lab/antenna-surrogate-uq.git
+**Last commit:** 82f649b — "Complete baseline with gain/efficiency: 501 points, 14 targets, convergence data extracted"
 
-**To push:** `git push origin main`
-**To pull:** `git pull origin main`
+---
+
+## SCOPE GUARDRAILS
+
+- Simulation-only: no fabricated prototypes, no VNA measurements
+- Do NOT commit HFSS/CST binaries (.aedt, .aedtresults) to GitHub
+- Only CSV exports belong in `data/raw/`
+- Do NOT modify original `ourproject.aedt` — each run saves as new file
 
 ---
 
 ## THESIS NOTE (SEPARATE — DO NOT CONFUSE)
 
-Hassan also has a separate thesis project at `C:\Users\Administrator\Desktop\these project` about "Natural-Language AI Agents vs. Traditional Workflow Automation". Defence is 28 December 2026. **This is NOT the antenna project. Do not mix them.**
-
----
-
-## HFSS SCRIPTS (for running 19 OAT simulations)
-
-In `hfss_scripts_standalone/`:
-- `run_BASE-000-NOMINAL.py` through `run_OAT-009-t_metal-HIGH.py`
-- Each script sets one parameter, runs Setup_S28, exports S11/Gain/Eff
-- **Keep HFSS open** with ourproject.aedt loaded, run each via Tools > Run Script
-- **One at a time**, wait for each to finish
+Hassan has a separate thesis at `C:\Users\Administrator\Desktop\these project` about "Natural-Language AI Agents vs. Traditional Workflow Automation". **This is NOT the antenna project.**
 
 ---
 
