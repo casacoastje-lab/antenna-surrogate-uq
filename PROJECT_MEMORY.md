@@ -18,7 +18,7 @@
 ## CURRENT STATUS
 
 **Gate 1 status:** IN PROGRESS (blocked waiting on Anour's HFSS convergence data)
-**Pipeline steps completed:** 01–05 all pass
+**Pipeline steps completed:** 01–05 all pass ✅
 **Baseline QA results:** 3 OK, 6 REVIEW, 1 NO_DATA
 - OK: band_low_edge_lo (2.244 vs 2.24), eff_2g4 (92.34 vs 94.2), gain_5g8 (3.60 vs 3.39)
 - REVIEW: S11 both bands, band edges, eff_5g8, gain_2g4
@@ -31,11 +31,11 @@
 Run all from: `C:\Users\Administrator\Desktop\Antenna_Surrogate_UQ_ReferenceHASSANSIDE`
 
 ```
-Step 01: python scripts\01_validate_parameters.py        # Validate metadata CSVs
-Step 02: python scripts\02_generate_oat.py               # Generate 19-run OAT table
-Step 03: python scripts\03_parse_exports.py              # Parse raw CSVs from data/raw/
-Step 04: python scripts\04_qa_baseline.py --design-id BASE-000-NOMINAL   # Baseline QA vs paper
-Step 05: python scripts\05_extract_targets.py            # Extract 14 targets per design
+Step 01: python scripts\01_validate_parameters.py        # Validate metadata CSVs ✅ PASSED
+Step 02: python scripts\02_generate_oat.py               # Generate 19-run OAT table ✅ DONE
+Step 03: python scripts\03_parse_exports.py              # Parse raw CSVs from data/raw/ ✅ PASSED
+Step 04: python scripts\04_qa_baseline.py --design-id BASE-000-NOMINAL   # Baseline QA vs paper ✅ PASSED
+Step 05: python scripts\05_extract_targets.py            # Extract 14 targets per design ✅ PASSED
 Step 06: python scripts\06_analyze_oat.py                # OAT factor ranking (after 19 OAT runs)
 Step 07: python scripts\07_generate_lhs.py --factors Wf Wt a h_sub eps_r tan_delta Ls Ws t_metal --n 200 --seed 42   # LHS dataset (Gate 1 only)
 ```
@@ -127,6 +127,8 @@ Secondary (4): gain_low, gain_high, eff_low, eff_high
 - `Solver_Settings.txt` — HFSS solver settings from Anour
 - `Nine confirmed ranges.txt` — Anour's confirmed parameter baselines
 - `airbox information.txt` — air box dimensions from Anour
+- `build_baseline_from_existing.py` — script that built baseline CSV from existing data
+- `merge_all_designs.py` — script to merge S11+Gain+Eff into single CSVs
 
 ---
 
@@ -134,7 +136,7 @@ Secondary (4): gain_low, gain_high, eff_low, eff_high
 
 **Repo:** https://github.com/casacoastje-lab/antenna-surrogate-uq
 **Branch:** main
-**Last commit:** feb4f77 — "Full baseline pipeline complete with 501-point sweep, all targets extracted"
+**Last commit:** ebcf268 — "Complete baseline pipeline: 501-point sweep, 14 targets extracted, QA report generated"
 **Remote URL:** https://github.com/casacoastje-lab/antenna-surrogate-uq.git
 
 **To push:** `git push origin main`
@@ -145,6 +147,16 @@ Secondary (4): gain_low, gain_high, eff_low, eff_high
 ## THESIS NOTE (SEPARATE — DO NOT CONFUSE)
 
 Hassan also has a separate thesis project at `C:\Users\Administrator\Desktop\these project` about "Natural-Language AI Agents vs. Traditional Workflow Automation". Defence is 28 December 2026. **This is NOT the antenna project. Do not mix them.**
+
+---
+
+## HFSS SCRIPTS (for running 19 OAT simulations)
+
+In `hfss_scripts_standalone/`:
+- `run_BASE-000-NOMINAL.py` through `run_OAT-009-t_metal-HIGH.py`
+- Each script sets one parameter, runs Setup_S28, exports S11/Gain/Eff
+- **Keep HFSS open** with ourproject.aedt loaded, run each via Tools > Run Script
+- **One at a time**, wait for each to finish
 
 ---
 
