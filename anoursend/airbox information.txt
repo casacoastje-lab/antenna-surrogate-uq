@@ -1,0 +1,5 @@
+position :    value : -Ws/2-pad ,-Ls/2-pad ,-pad-SPT_te-SPT_ts Evaluated value : -55mm , -68.12 mm     
+XSize : value : Ws+2*pad :144mm 
+YSize : value : Ls+2*pad :136.25mm
+ZSize : value : H+2*pad+SPT_te+SPT_ts :82.25mm
+   

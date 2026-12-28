@@ -1,16 +1,16 @@
 $begin 'ConnectionParameters'
-	DesktopProcessID=14376
+	DesktopProcessID=4040
 	DesktopProcessPath='D:\\Program Files\\AnsysEM\\v221\\Win64\\ansysedt.exe'
 	LaunchedByWB=false
 	$begin 'DesktopStubBlock'
 		$begin 'CommDetails'
 			TransportType=1
 			IPAddress='192.168.172.156'
-			ListenPort='50848'
+			ListenPort='60709'
 		$end 'CommDetails'
 		$begin 'Marshall'
 			InstanceID=503
-			ProcID=14376
+			ProcID=4040
 			InterfaceID=1
 			FactoryIntID='DesktopInterfaceForWBProxyStubFactory'
 		$end 'Marshall'
@@ -19,11 +19,11 @@ $begin 'ConnectionParameters'
 		$begin 'CommDetails'
 			TransportType=1
 			IPAddress='192.168.172.156'
-			ListenPort='50848'
+			ListenPort='60709'
 		$end 'CommDetails'
 		$begin 'Marshall'
 			InstanceID=505
-			ProcID=14376
+			ProcID=4040
 			InterfaceID=2
 			FactoryIntID='DesktopInterfaceForWBProxyStubFactory'
 		$end 'Marshall'

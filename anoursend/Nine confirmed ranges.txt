@@ -1,0 +1,9 @@
+Wf : 2.4mm
+Wt:  3mm
+H sub : 1.6mm
+Ws: 34mm
+Ls : 56.25mm
+eps_r : 6mm
+tan_delta: 0.01mm
+t_metal : 0.001mm
+a: 1.97*1.80
