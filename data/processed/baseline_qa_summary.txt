@@ -7,24 +7,24 @@ Simulation manifest (data/metadata/simulations.csv):
   simulator: HFSS
   simulator_version: 22.1
   solver: Driven solution first-order basis
-  mesh_cells: (blank)
+  mesh_cells: 51352
   air_domain_mm: air box 144x136.25x82.25 mm radiation boundary
-  runtime_min: (blank)
-  convergence_ok: unknown
+  runtime_min: 2.5
+  convergence_ok: yes
   run_date: (blank)
   operator: Anwar
   notes: Solver settings from Solver_Settings.txt; see airbox information.txt for domain dims
 
 Extracted targets and QA flags:
-  f_res_low: 2.39 GHz
-  S11_min_low: -19.61668344 dB
-  S11_worst_2g: -16.03089621 dB
+  f_res_low: 2.42 GHz
+  S11_min_low: -23.88075526 dB
+  S11_worst_2g: -20.38608175 dB
   f_res_high: 5.84 GHz
-  S11_min_high: -34.07692691 dB
-  S11_worst_5g: -18.15015534 dB
-  f_5g_edge_lo: 5.609097383 GHz
+  S11_min_high: -30.69702233 dB
+  S11_worst_5g: -18.84293843 dB
+  f_5g_edge_lo: 5.601714157 GHz
   f_5g_edge_hi: MISSING GHz flag=upper_crossing_not_found_in_search_window
-  margin_5g_lo_MHz: 115.9026167 MHz
+  margin_5g_lo_MHz: 123.285843 MHz
   margin_5g_hi_MHz: MISSING MHz flag=source_target_unavailable
   gain_low: 2.319464616 dBi
   gain_high: 3.595748819 dBi
@@ -32,11 +32,11 @@ Extracted targets and QA flags:
   eff_high: 87.10650505 %
 
 Comparison with Anwar 2026 dual-band paper (simulated results):
-  s11_at_2g4_dB: computed=-19.59235986 paper=-15.74 delta=-3.85235986 tol=+/-1 [REVIEW]
-  s11_at_5g8_dB: computed=-27.47384671 paper=-36.44 delta=8.96615329 tol=+/-3 [REVIEW]
-  band_low_edge_lo_GHz: computed=2.244379361 paper=2.24 delta=0.004379361094 tol=+/-0.03 [OK (provisional tolerance)]
-  band_low_edge_hi_GHz: computed=2.603024241 paper=2.96 delta=-0.3569757591 tol=+/-0.03 [REVIEW]
-  band_high_edge_lo_GHz: computed=5.609097383 paper=5.69 delta=-0.0809026167 tol=+/-0.03 [REVIEW]
+  s11_at_2g4_dB: computed=-23.28683847 paper=-15.74 delta=-7.54683847 tol=+/-1 [REVIEW]
+  s11_at_5g8_dB: computed=-27.14295428 paper=-36.44 delta=9.29704572 tol=+/-3 [REVIEW]
+  band_low_edge_lo_GHz: computed=2.254400175 paper=2.24 delta=0.01440017478 tol=+/-0.03 [OK (provisional tolerance)]
+  band_low_edge_hi_GHz: computed=2.6420555 paper=2.96 delta=-0.3179445002 tol=+/-0.03 [REVIEW]
+  band_high_edge_lo_GHz: computed=5.601714157 paper=5.69 delta=-0.08828584298 tol=+/-0.03 [REVIEW]
   band_high_edge_hi_GHz: computed=MISSING paper=5.93 delta=n/a tol=+/-0.03 [NO_DATA] flags=upper_crossing_not_found_in_search_window
   eff_2g4_pct: computed=92.3409918 paper=94.2 delta=-1.8590082 tol=+/-2 [OK (provisional tolerance)]
   eff_5g8_pct: computed=87.10650505 paper=75.8 delta=11.30650505 tol=+/-2 [REVIEW]
@@ -45,6 +45,3 @@ Comparison with Anwar 2026 dual-band paper (simulated results):
 
 Summary: 3 OK (provisional), 6 REVIEW, 1 NO_DATA, 0 other
 NOTE: these tolerances are provisional screening values only. Final baseline acceptance thresholds and the air-domain/mesh convergence decision must be agreed with Anwar before Gate 1 sign-off.
-
-Warnings:
-  - convergence_ok is 'unknown' for BASE-000-NOMINAL; Gate 1 requires an explicit convergence check

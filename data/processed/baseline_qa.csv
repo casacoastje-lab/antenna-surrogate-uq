@@ -1,9 +1,9 @@
 metric_id,unit,computed_value,paper_value,delta,provisional_abs_tolerance,status,computation,flags,note
-s11_at_2g4_dB,dB,-19.59235986,-15.74,-3.85235986,1,REVIEW,interp:S11_dB@2.4,,Reported S11 at 2.4 GHz; tolerance provisional pending Anwar agreement
-s11_at_5g8_dB,dB,-27.47384671,-36.44,8.96615329,3,REVIEW,interp:S11_dB@5.8,,Reported S11 at 5.8 GHz; deep-null value so wider provisional tolerance
-band_low_edge_lo_GHz,GHz,2.244379361,2.24,0.004379361094,0.03,OK (provisional tolerance),edge_down:S11_dB@2.0:3.2:-10@f_res_low,,Lower -10 dB edge of lower band; window and threshold encoded here for baseline QA only
-band_low_edge_hi_GHz,GHz,2.603024241,2.96,-0.3569757591,0.03,REVIEW,edge_up:S11_dB@2.0:3.2:-10@f_res_low,,Upper -10 dB edge of lower band
-band_high_edge_lo_GHz,GHz,5.609097383,5.69,-0.0809026167,0.03,REVIEW,target:f_5g_edge_lo,,Lower -10 dB edge of upper band
+s11_at_2g4_dB,dB,-23.28683847,-15.74,-7.54683847,1,REVIEW,interp:S11_dB@2.4,,Reported S11 at 2.4 GHz; tolerance provisional pending Anwar agreement
+s11_at_5g8_dB,dB,-27.14295428,-36.44,9.29704572,3,REVIEW,interp:S11_dB@5.8,,Reported S11 at 5.8 GHz; deep-null value so wider provisional tolerance
+band_low_edge_lo_GHz,GHz,2.254400175,2.24,0.01440017478,0.03,OK (provisional tolerance),edge_down:S11_dB@2.0:3.2:-10@f_res_low,,Lower -10 dB edge of lower band; window and threshold encoded here for baseline QA only
+band_low_edge_hi_GHz,GHz,2.6420555,2.96,-0.3179445002,0.03,REVIEW,edge_up:S11_dB@2.0:3.2:-10@f_res_low,,Upper -10 dB edge of lower band
+band_high_edge_lo_GHz,GHz,5.601714157,5.69,-0.08828584298,0.03,REVIEW,target:f_5g_edge_lo,,Lower -10 dB edge of upper band
 band_high_edge_hi_GHz,GHz,,5.93,,0.03,NO_DATA,target:f_5g_edge_hi,upper_crossing_not_found_in_search_window,Upper -10 dB edge of upper band
 eff_2g4_pct,%,92.3409918,94.2,-1.8590082,2,OK (provisional tolerance),target:eff_low,,Radiation efficiency at 2.4 GHz
 eff_5g8_pct,%,87.10650505,75.8,11.30650505,2,REVIEW,target:eff_high,,Radiation efficiency at 5.8 GHz

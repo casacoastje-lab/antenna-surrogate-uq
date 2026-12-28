@@ -1,2 +1,2 @@
 design_id,f_res_low,S11_min_low,S11_worst_2g,f_res_high,S11_min_high,S11_worst_5g,f_5g_edge_lo,f_5g_edge_hi,margin_5g_lo_MHz,margin_5g_hi_MHz,gain_low,gain_high,eff_low,eff_high,qa_flags
-BASE-000-NOMINAL,2.39,-19.61668344,-16.03089621,5.84,-34.07692691,-18.15015534,5.609097383,,115.9026167,,2.319464616,3.595748819,92.3409918,87.10650505,f_5g_edge_hi=upper_crossing_not_found_in_search_window; margin_5g_hi_MHz=source_target_unavailable
+BASE-000-NOMINAL,2.42,-23.88075526,-20.38608175,5.84,-30.69702233,-18.84293843,5.601714157,,123.285843,,2.319464616,3.595748819,92.3409918,87.10650505,f_5g_edge_hi=upper_crossing_not_found_in_search_window; margin_5g_hi_MHz=source_target_unavailable
